@@ -188,6 +188,13 @@ class SimulationCfg:
     newton_cfg: NewtonCfg = NewtonCfg()
     """Newton manager settings. Default is NewtonCfg()."""
 
+    enable_physx: bool = True
+    """Enable/disable PhysX scene setup. Default is True.
+
+    When False, PhysX-specific scene attributes, device settings, and default physics material
+    setup are skipped. Newton simulation can still run using NewtonManager.
+    """
+
     physics_material: RigidBodyMaterialCfg = RigidBodyMaterialCfg()
     """Default physics material settings for rigid bodies. Default is RigidBodyMaterialCfg().
 

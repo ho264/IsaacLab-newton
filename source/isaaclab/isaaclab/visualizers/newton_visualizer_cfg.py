@@ -41,6 +41,9 @@ class NewtonVisualizerCfg(VisualizerCfg):
     show_springs: bool = False
     """Show spring visualization."""
 
+    show_particles: bool = True
+    """Show particle visualization."""
+
     show_com: bool = False
     """Show center of mass visualization."""
 

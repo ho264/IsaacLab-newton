@@ -196,6 +196,11 @@ class NewtonManager:
                 )
             else:
                 NewtonManager._needs_collision_pipeline = True
+            if NewtonManager._needs_collision_pipeline and NewtonManager._collision_pipeline is None:
+                NewtonManager._collision_pipeline = create_collision_pipeline(NewtonManager._model)
+                NewtonManager._contacts = NewtonManager._model.collide(
+                    NewtonManager._state_0, collision_pipeline=NewtonManager._collision_pipeline
+                )
 
         # Ensure we are using a CUDA enabled device
         assert NewtonManager._device.startswith("cuda"), "NewtonManager only supports CUDA enabled devices"

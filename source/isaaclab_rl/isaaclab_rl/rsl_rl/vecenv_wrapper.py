@@ -151,6 +151,7 @@ class RslRlVecEnvWrapper(VecEnv):
     def reset(self) -> tuple[TensorDict, dict]:  # noqa: D102
         # reset the environment
         obs_dict, extras = self.env.reset()
+        obs_dict = self._sanitize_obs(obs_dict)
         return TensorDict(obs_dict, batch_size=[self.num_envs]), extras
 
     def get_observations(self) -> TensorDict:
@@ -171,6 +172,9 @@ class RslRlVecEnvWrapper(VecEnv):
             actions = torch.clamp(actions, -self.clip_actions, self.clip_actions)
         # record step information
         obs_dict, rew, terminated, truncated, extras = self.env.step(actions)
+        obs_dict = self._sanitize_obs(obs_dict)
+        if torch.is_tensor(rew):
+            rew = torch.nan_to_num(rew, nan=0.0, posinf=0.0, neginf=0.0)
         # compute dones for compatibility with RSL-RL
         dones = (terminated | truncated).to(dtype=torch.long)
         # move time out information to the extras dict
@@ -179,6 +183,13 @@ class RslRlVecEnvWrapper(VecEnv):
             extras["time_outs"] = truncated
         # return the step information
         return TensorDict(obs_dict, batch_size=[self.num_envs]), rew.clone(), dones.clone(), extras
+
+    def _sanitize_obs(self, obs_dict: dict) -> dict:
+        """Replace NaN/Inf values in observations to avoid policy crashes."""
+        for key, value in obs_dict.items():
+            if torch.is_tensor(value):
+                obs_dict[key] = torch.nan_to_num(value, nan=0.0, posinf=0.0, neginf=0.0)
+        return obs_dict
 
     def close(self):  # noqa: D102
         return self.env.close()

@@ -943,6 +943,8 @@ def compute_pose_error(
     # Reference: https://personal.utdallas.edu/~sxb027100/dock/quaternion.html
     # q_current_norm = q_current * q_current_conj
     source_quat_norm = quat_mul(q01, quat_conjugate(q01))[:, 0]
+    # guard against invalid/zero quaternions to avoid inf/nan errors
+    source_quat_norm = torch.clamp(source_quat_norm, min=1.0e-6)
     # q_current_inv = q_current_conj / q_current_norm
     source_quat_inv = quat_conjugate(q01) / source_quat_norm.unsqueeze(-1)
     # q_error = q_target * q_current_inv
@@ -957,6 +959,7 @@ def compute_pose_error(
     elif rot_error_type == "axis_angle":
         # Convert to axis-angle error
         axis_angle_error = axis_angle_from_quat(quat_error)
+        axis_angle_error = torch.nan_to_num(axis_angle_error)
         return pos_error, axis_angle_error
     else:
         raise ValueError(f"Unsupported orientation error type: {rot_error_type}. Valid: 'quat', 'axis_angle'.")

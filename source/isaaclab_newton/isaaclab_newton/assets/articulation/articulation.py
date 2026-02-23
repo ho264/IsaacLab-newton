@@ -9,9 +9,13 @@
 from __future__ import annotations
 
 import logging
+import os
+import re
 import torch
 import warnings
 from collections.abc import Sequence
+from pathlib import Path
+import xml.etree.ElementTree as ET
 from prettytable import PrettyTable
 from typing import TYPE_CHECKING
 
@@ -28,7 +32,7 @@ from isaaclab_newton.kernels import (
     update_wrench_array_with_torque,
     vec13f,
 )
-from newton import JointType, Model
+from newton import JointType, Model, ModelBuilder
 from newton.selection import ArticulationView as NewtonArticulationView
 from newton.solvers import SolverMuJoCo, SolverNotifyFlags
 from pxr import UsdPhysics
@@ -130,6 +134,163 @@ class Articulation(BaseArticulation):
             cfg: A configuration instance.
         """
         super().__init__(cfg)
+        # If an URDF is provided, register a Newton builder callback to load it directly.
+        if self.cfg.urdf_path:
+            self._register_urdf_with_newton_builder()
+
+    def _infer_urdf_root_name(self, urdf_path: str) -> str | None:
+        """Infer URDF root name for articulation key selection."""
+        try:
+            tree = ET.parse(urdf_path)
+            root = tree.getroot()
+            return root.attrib.get("name")
+        except Exception:
+            return None
+
+    def _strip_world_from_urdf(self, urdf_path: str) -> str:
+        """Remove world link/joints from URDF to avoid MuJoCo name collisions."""
+        try:
+            tree = ET.parse(urdf_path)
+            root = tree.getroot()
+        except Exception as exc:
+            logger.warning("Failed to parse URDF for world stripping: %s", exc)
+            return urdf_path
+
+        # Remove <link name="world"/>
+        for link in list(root.findall("link")):
+            if link.attrib.get("name") == "world":
+                root.remove(link)
+
+        # Remove joints connected to the world link
+        for joint in list(root.findall("joint")):
+            parent = joint.find("parent")
+            child = joint.find("child")
+            if parent is not None and parent.attrib.get("link") == "world":
+                root.remove(joint)
+                continue
+            if child is not None and child.attrib.get("link") == "world":
+                root.remove(joint)
+
+        out_path = Path(urdf_path).with_suffix(".noworld.urdf")
+        try:
+            tree.write(out_path, encoding="utf-8", xml_declaration=True)
+            return str(out_path)
+        except Exception as exc:
+            logger.warning("Failed to write stripped URDF: %s", exc)
+            return urdf_path
+
+    def _resolve_urdf_package_paths(self, urdf_path: str, package_paths: Sequence[str] | None) -> str:
+        """Resolve package:// and file:// URIs in the URDF to absolute paths."""
+        if not package_paths:
+            return urdf_path
+        try:
+            text = Path(urdf_path).read_text(encoding="utf-8")
+        except Exception as exc:
+            logger.warning("Failed to read URDF for package resolution: %s", exc)
+            return urdf_path
+
+        updated = text.replace("file://", "")
+        pattern = re.compile(r"package://([^/\"']+)(/[^\"']*)")
+
+        def _replace(match: re.Match[str]) -> str:
+            pkg = match.group(1)
+            rel = match.group(2).lstrip("/")
+            for base in package_paths:
+                candidate = Path(base) / pkg / rel
+                if candidate.exists():
+                    return str(candidate)
+            return match.group(0)
+
+        updated = pattern.sub(_replace, updated)
+        if updated == text:
+            return urdf_path
+
+        out_path = Path(urdf_path).with_suffix(".resolved.urdf")
+        try:
+            out_path.write_text(updated, encoding="utf-8")
+            return str(out_path)
+        except Exception as exc:
+            logger.warning("Failed to write resolved URDF: %s", exc)
+            return urdf_path
+
+    def _register_urdf_with_newton_builder(self) -> None:
+        """Register callback to add URDF to the Newton builder before finalization."""
+
+        urdf_path = str(self.cfg.urdf_path)
+        if self.cfg.newton_articulation_key is None:
+            inferred = self._infer_urdf_root_name(urdf_path)
+            if inferred:
+                self.cfg.newton_articulation_key = inferred
+
+        # Build kwargs for builder.add_urdf
+        urdf_kwargs = dict(self.cfg.urdf_kwargs or {})
+        strip_world = bool(urdf_kwargs.pop("strip_world", False))
+        add_ground_plane = bool(urdf_kwargs.pop("add_ground_plane", False))
+        resolve_packages = bool(urdf_kwargs.pop("resolve_packages", False))
+        package_path_env = urdf_kwargs.pop("package_path_env", "ROS_PACKAGE_PATH")
+        package_paths = urdf_kwargs.pop("package_paths", None)
+        # Allow relative paths to be resolved
+        urdf_path = str(Path(urdf_path).expanduser())
+        if resolve_packages:
+            resolved_paths: list[str] = []
+            if package_paths is None:
+                env_value = os.environ.get(str(package_path_env), "")
+                resolved_paths = [p for p in env_value.split(":") if p]
+            elif isinstance(package_paths, str):
+                resolved_paths = [p for p in package_paths.split(":") if p]
+            else:
+                resolved_paths = [str(p) for p in package_paths]
+            resolved_paths = [str(Path(p).expanduser()) for p in resolved_paths]
+            urdf_path = self._resolve_urdf_package_paths(urdf_path, resolved_paths)
+        if strip_world:
+            urdf_path = self._strip_world_from_urdf(urdf_path)
+
+        def _add_urdf():
+            builder = NewtonManager._builder
+            if builder is None:
+                logger.warning("Newton builder is not initialized; skipping URDF load.")
+                return
+            existing_worlds = int(getattr(builder, "num_worlds", 0) or 0)
+            target_worlds = int(getattr(NewtonManager, "_num_envs", 0) or 0)
+            if target_worlds <= 0:
+                target_worlds = 1
+
+            if existing_worlds <= 0:
+                if target_worlds > 1:
+                    # Replicate a sub-builder across worlds for multi-env training.
+                    sub_builder = ModelBuilder(up_axis=builder.up_axis)
+                    sub_builder.add_urdf(urdf_path, **urdf_kwargs)
+                    if add_ground_plane:
+                        sub_builder.add_ground_plane()
+                    builder.replicate(sub_builder, target_worlds, spacing=(0.0, 0.0, 0.0))
+                    num_worlds = target_worlds
+                else:
+                    builder.add_urdf(urdf_path, **urdf_kwargs)
+                    if add_ground_plane:
+                        builder.add_ground_plane()
+                    num_worlds = 1
+            else:
+                if existing_worlds != target_worlds:
+                    logger.warning(
+                        "Newton builder already has %d worlds (target num_envs=%d). Using existing worlds.",
+                        existing_worlds,
+                        target_worlds,
+                    )
+                prev_world = getattr(builder, "current_world", -1)
+                for world_idx in range(existing_worlds):
+                    builder.current_world = world_idx
+                    builder.add_urdf(urdf_path, **urdf_kwargs)
+                    if add_ground_plane:
+                        builder.add_ground_plane()
+                builder.current_world = prev_world
+                num_worlds = existing_worlds
+            logger.info(
+                "Added URDF to Newton builder: %s (worlds=%d)",
+                urdf_path,
+                num_worlds,
+            )
+
+        NewtonManager.add_on_init_callback(_add_urdf)
 
     """
     Properties
@@ -1770,7 +1931,19 @@ class Articulation(BaseArticulation):
 
     def _initialize_impl(self):
         # obtain global simulation view
-        if self.cfg.articulation_root_prim_path is not None:
+        if self.cfg.urdf_path or self.cfg.newton_articulation_key:
+            # Newton-only path: use articulation key pattern directly (no USD prim lookup).
+            if self.cfg.newton_articulation_key is None:
+                inferred = self._infer_urdf_root_name(str(self.cfg.urdf_path))
+                if inferred:
+                    self.cfg.newton_articulation_key = inferred
+            if self.cfg.newton_articulation_key is None:
+                raise RuntimeError(
+                    "Failed to resolve Newton articulation key. "
+                    "Provide `newton_articulation_key` in ArticulationCfg."
+                )
+            prim_path = self.cfg.newton_articulation_key
+        elif self.cfg.articulation_root_prim_path is not None:
             # The articulation root prim path is specified explicitly, so we can just use this.
             root_prim_path_expr = self.cfg.prim_path + self.cfg.articulation_root_prim_path
         else:
@@ -1804,7 +1977,10 @@ class Articulation(BaseArticulation):
             root_prim_path_relative_to_prim_path = first_env_root_prim_path[len(first_env_matching_prim_path) :]
             root_prim_path_expr = self.cfg.prim_path + root_prim_path_relative_to_prim_path
 
-        prim_path = root_prim_path_expr.replace(".*", "*")
+        if self.cfg.urdf_path or self.cfg.newton_articulation_key:
+            prim_path = prim_path.replace(".*", "*")
+        else:
+            prim_path = root_prim_path_expr.replace(".*", "*")
 
         self._root_view = NewtonArticulationView(
             NewtonManager.get_model(), prim_path, verbose=True, exclude_joint_types=[JointType.FREE, JointType.FIXED]

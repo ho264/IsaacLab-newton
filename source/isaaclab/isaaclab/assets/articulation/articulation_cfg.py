@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 from dataclasses import MISSING
+from typing import Any
 
 from isaaclab.actuators import ActuatorBaseCfg
 from isaaclab.utils import configclass
@@ -42,6 +43,22 @@ class ArticulationCfg(AssetBaseCfg):
     """Path to the articulation root prim in the USD file.
 
     If not provided will search for a prim with the ArticulationRootAPI. Should start with a slash.
+    """
+
+    urdf_path: str | None = None
+    """Optional URDF file path for Newton-only loading.
+
+    When set, the Newton backend can add the URDF directly to the Newton ModelBuilder
+    without requiring USD conversion.
+    """
+
+    urdf_kwargs: dict[str, Any] = {}
+    """Extra keyword arguments passed to Newton ModelBuilder.add_urdf when urdf_path is set."""
+
+    newton_articulation_key: str | None = None
+    """Articulation key pattern to select the Newton articulation.
+
+    If None and urdf_path is set, the URDF root name is used.
     """
 
     init_state: InitialStateCfg = InitialStateCfg()

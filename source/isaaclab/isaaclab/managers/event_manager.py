@@ -235,6 +235,19 @@ class EventManager(ManagerBase):
                 # resolve the environment indices
                 if env_ids is None:
                     env_ids = slice(None)
+                elif torch.is_tensor(env_ids):
+                    # guard against invalid indices (can trigger CUDA device-side asserts)
+                    if env_ids.numel() > 0:
+                        min_id = int(env_ids.min().item())
+                        max_id = int(env_ids.max().item())
+                        if min_id < 0 or max_id >= self.num_envs:
+                            logger.warning(
+                                "Clamping reset env_ids out of range: min=%d max=%d num_envs=%d",
+                                min_id,
+                                max_id,
+                                self.num_envs,
+                            )
+                            env_ids = env_ids.clamp(0, self.num_envs - 1)
 
                 # We bypass the trigger mechanism if min_step_count is zero, i.e. apply term on every reset call.
                 # This should avoid the overhead of checking the trigger condition.

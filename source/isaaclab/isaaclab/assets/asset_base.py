@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import builtins
+import logging
 import contextlib
 import inspect
 import re
@@ -20,6 +21,8 @@ import isaaclab.sim.utils.prims as prim_utils
 from isaaclab.sim import SimulationContext
 from isaaclab.sim._impl.newton_manager import NewtonManager
 from isaaclab.sim.utils.stage import get_current_stage
+
+logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from .asset_base_cfg import AssetBaseCfg
@@ -72,21 +75,30 @@ class AssetBase(ABC):
         # get stage handle
         self.stage = get_current_stage()
 
-        # spawn the asset
-        if self.cfg.spawn is not None:
-            # convert quaternion from xyzw (config) to wxyz (spawner expects)
-            rot = self.cfg.init_state.rot
-            orientation_wxyz = (rot[3], rot[0], rot[1], rot[2])
-            self.cfg.spawn.func(
-                self.cfg.prim_path,
-                self.cfg.spawn,
-                translation=self.cfg.init_state.pos,
-                orientation=orientation_wxyz,
-            )
-        # check that spawn was successful
-        matching_prims = sim_utils.find_matching_prims(self.cfg.prim_path)
-        if len(matching_prims) == 0:
-            raise RuntimeError(f"Could not find prim with path {self.cfg.prim_path}.")
+        # spawn the asset (skip if using Newton-only URDF)
+        urdf_path = getattr(self.cfg, "urdf_path", None)
+        if urdf_path:
+            if self.cfg.spawn is not None:
+                logger.warning(
+                    "URDF path set for asset '%s' but spawn is also provided. "
+                    "USD spawning is skipped for Newton-only URDF assets.",
+                    self.cfg.prim_path,
+                )
+        else:
+            if self.cfg.spawn is not None:
+                # convert quaternion from xyzw (config) to wxyz (spawner expects)
+                rot = self.cfg.init_state.rot
+                orientation_wxyz = (rot[3], rot[0], rot[1], rot[2])
+                self.cfg.spawn.func(
+                    self.cfg.prim_path,
+                    self.cfg.spawn,
+                    translation=self.cfg.init_state.pos,
+                    orientation=orientation_wxyz,
+                )
+            # check that spawn was successful
+            matching_prims = sim_utils.find_matching_prims(self.cfg.prim_path)
+            if len(matching_prims) == 0:
+                raise RuntimeError(f"Could not find prim with path {self.cfg.prim_path}.")
 
         # register simulator callbacks (with weakref safety to avoid crashes on deletion)
         def safe_callback(callback_name, event, obj_ref):

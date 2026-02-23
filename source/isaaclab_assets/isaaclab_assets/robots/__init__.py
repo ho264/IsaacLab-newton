@@ -10,6 +10,7 @@
 from .allegro import *
 from .ant import *
 from .anymal import *
+from .ai_worker import *
 from .cartpole import *
 from .cassie import *
 from .franka import *

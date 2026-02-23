@@ -107,7 +107,10 @@ class UniformPoseCommand(CommandTerm):
             wp.to_torch(self.robot.data.body_quat_w)[:, self.body_idx[0]],
         )
         self.metrics["position_error"] = torch.norm(pos_error, dim=-1)
-        self.metrics["orientation_error"] = torch.norm(rot_error, dim=-1)
+        if self.cfg.compute_orientation_error:
+            self.metrics["orientation_error"] = torch.norm(rot_error, dim=-1)
+        else:
+            self.metrics["orientation_error"].zero_()
 
     def _resample_command(self, env_ids: Sequence[int]):
         # sample new pose targets

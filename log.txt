@@ -1,0 +1,492 @@
+[3gH    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H    H   [INFO] Using python from: /home/roro/anaconda3/envs/env_isaaclab/bin/python
+[INFO][AppLauncher]: Visualizer(s) ['newton'] requested. Enabling headless mode (Isaac Sim viewport disabled).
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/roro/git/IsaacLab/apps/isaaclab.python.headless.kit
+[INFO][AppLauncher]: Standalone mode - Running without SimulationApp (Rerun/Newton visualizers only)...
+[INFO][AppLauncher]: Standalone settings stored:
+  - visualizer: ['newton']
+  - offscreen_render: False
+Warp 1.11.0.dev20251205 initialized:
+   Git commit: 6dc700bf80f89f8a8445bc2378cea313cb39ecea
+   CUDA Toolkit 12.9, Driver 13.1
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 5060 Ti" (15 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/roro/.cache/warp/1.11.0.dev20251205
+[INFO]: Parsing configuration from: isaaclab_tasks.manager_based.manipulation.reach.config.franka.joint_pos_env_cfg:FrankaReachEnvCfg
+[INFO]: Parsing configuration from: isaaclab_tasks.manager_based.manipulation.reach.config.franka.agents.rsl_rl_ppo_cfg:FrankaReachPPORunnerCfg
+[INFO] Logging experiment in directory: /home/roro/git/IsaacLab/logs/rsl_rl/franka_reach
+Exact experiment name requested from command line: 2026-02-19_13-54-41
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.03333333333333333
+	Environment step-size : 0.03333333333333333
+[2026-02-19 13:54:42,050][isaaclab.utils.backend_utils][INFO] - Registered backend 'newton' for factory Articulation.
+[2026-02-19 13:54:42,666][isaaclab.sim.utils.stage][INFO] - Downloading remote USD file: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Environments/Grid/default_environment.usd
+[2026-02-19 13:54:42,668][isaaclab.sim.utils.stage][INFO] -   Downloaded to: /tmp/Assets/Isaac/5.1/Isaac/Environments/Grid/default_environment.usd
+[2026-02-19 13:54:42,670][isaaclab.sim.utils.prims][WARNING] - get_prim_type_name is deprecated. Use from_prim_path_get_type_name or from_prim_get_type_name instead.
+[2026-02-19 13:54:42,670][isaaclab.sim.utils.prims][WARNING] - get_prim_type_name is deprecated. Use from_prim_path_get_type_name or from_prim_get_type_name instead.
+[2026-02-19 13:54:42,670][isaaclab.sim.utils.prims][WARNING] - get_prim_type_name is deprecated. Use from_prim_path_get_type_name or from_prim_get_type_name instead.
+[2026-02-19 13:54:42,670][isaaclab.sim.utils.prims][WARNING] - get_prim_type_name is deprecated. Use from_prim_path_get_type_name or from_prim_get_type_name instead.
+[2026-02-19 13:54:42,670][isaaclab.sim.utils.prims][WARNING] - get_prim_type_name is deprecated. Use from_prim_path_get_type_name or from_prim_get_type_name instead.
+[2026-02-19 13:54:42,670][isaaclab.sim.utils.prims][WARNING] - get_prim_type_name is deprecated. Use from_prim_path_get_type_name or from_prim_get_type_name instead.
+[2026-02-19 13:54:42,670][isaaclab.sim.utils.prims][WARNING] - get_prim_type_name is deprecated. Use from_prim_path_get_type_name or from_prim_get_type_name instead.
+[2026-02-19 13:54:42,670][isaaclab.sim.utils.prims][WARNING] - get_prim_type_name is deprecated. Use from_prim_path_get_type_name or from_prim_get_type_name instead.
+[2026-02-19 13:54:43,995][isaaclab.scene.interactive_scene][INFO] - Physics scene prim path: /physicsScene
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO] Builder: <newton._src.sim.builder.ModelBuilder object at 0x7c1c501566d0>
+[INFO] Running on init callbacks
+[2026-02-19 13:54:44,500][isaaclab_newton.assets.articulation.articulation][INFO] - Added URDF to Newton builder: spring_mass_models/cloth/ai_worker.resolved.noworld.urdf (worlds=1)
+[INFO] Finalizing model on device: cuda:0
+[INFO] Running on start callbacks
+Articulation 'ffw_sg2_follower': 1
+  Link count:     41 (strided)
+  Shape count:    37 (strided)
+  Joint count:    31 (indexed)
+  DOF count:      31 (strided)
+  Fixed base?     True
+  Floating base?  False
+Link names:
+  ['base_link', 'lift_link', 'arm_base_link', 'head_link1', 'head_link2', 'arm_l_link1', 'arm_l_link2', 'arm_l_link3', 'arm_l_link4', 'arm_l_link5', 'arm_l_link6', 'arm_l_link7', 'camera_l_bottom_screw_frame', 'camera_l_link', 'gripper_l_rh_p12_rn_base', 'eepoint_l', 'gripper_l_rh_p12_rn_r1', 'gripper_l_rh_p12_rn_r2', 'gripper_l_rh_p12_rn_l1', 'gripper_l_rh_p12_rn_l2', 'arm_r_link1', 'arm_r_link2', 'arm_r_link3', 'arm_r_link4', 'arm_r_link5', 'arm_r_link6', 'arm_r_link7', 'camera_r_bottom_screw_frame', 'camera_r_link', 'gripper_r_rh_p12_rn_base', 'eepoint_r', 'gripper_r_rh_p12_rn_r1', 'gripper_r_rh_p12_rn_r2', 'gripper_r_rh_p12_rn_l1', 'gripper_r_rh_p12_rn_l2', 'left_wheel_steer_link', 'left_wheel_drive_link', 'right_wheel_steer_link', 'right_wheel_drive_link', 'rear_wheel_steer_link', 'rear_wheel_drive_link']
+Joint names:
+  ['lift_joint', 'head_joint1', 'head_joint2', 'arm_l_joint1', 'arm_l_joint2', 'arm_l_joint3', 'arm_l_joint4', 'arm_l_joint5', 'arm_l_joint6', 'arm_l_joint7', 'gripper_l_joint1', 'gripper_l_joint2', 'gripper_l_joint3', 'gripper_l_joint4', 'arm_r_joint1', 'arm_r_joint2', 'arm_r_joint3', 'arm_r_joint4', 'arm_r_joint5', 'arm_r_joint6', 'arm_r_joint7', 'gripper_r_joint1', 'gripper_r_joint2', 'gripper_r_joint3', 'gripper_r_joint4', 'left_wheel_steer', 'left_wheel_drive', 'right_wheel_steer', 'right_wheel_drive', 'rear_wheel_steer', 'rear_wheel_drive']
+Joint DOF names:
+  ['lift_joint', 'head_joint1', 'head_joint2', 'arm_l_joint1', 'arm_l_joint2', 'arm_l_joint3', 'arm_l_joint4', 'arm_l_joint5', 'arm_l_joint6', 'arm_l_joint7', 'gripper_l_joint1', 'gripper_l_joint2', 'gripper_l_joint3', 'gripper_l_joint4', 'arm_r_joint1', 'arm_r_joint2', 'arm_r_joint3', 'arm_r_joint4', 'arm_r_joint5', 'arm_r_joint6', 'arm_r_joint7', 'gripper_r_joint1', 'gripper_r_joint2', 'gripper_r_joint3', 'gripper_r_joint4', 'left_wheel_steer', 'left_wheel_drive', 'right_wheel_steer', 'right_wheel_drive', 'rear_wheel_steer', 'rear_wheel_drive']
+Shapes:
+  Link 'base_link': ['shape_2']
+  Link 'lift_link': ['shape_3']
+  Link 'arm_base_link': ['shape_4']
+  Link 'head_link1': ['shape_5']
+  Link 'head_link2': ['shape_6']
+  Link 'arm_l_link1': ['shape_7']
+  Link 'arm_l_link2': ['shape_8']
+  Link 'arm_l_link3': ['shape_9']
+  Link 'arm_l_link4': ['shape_10']
+  Link 'arm_l_link5': ['shape_11']
+  Link 'arm_l_link6': ['shape_12']
+  Link 'arm_l_link7': ['shape_13']
+  Link 'camera_l_bottom_screw_frame': []
+  Link 'camera_l_link': ['shape_14']
+  Link 'gripper_l_rh_p12_rn_base': ['shape_15']
+  Link 'eepoint_l': []
+  Link 'gripper_l_rh_p12_rn_r1': ['shape_16']
+  Link 'gripper_l_rh_p12_rn_r2': ['shape_17']
+  Link 'gripper_l_rh_p12_rn_l1': ['shape_18']
+  Link 'gripper_l_rh_p12_rn_l2': ['shape_19']
+  Link 'arm_r_link1': ['shape_20']
+  Link 'arm_r_link2': ['shape_21']
+  Link 'arm_r_link3': ['shape_22']
+  Link 'arm_r_link4': ['shape_23']
+  Link 'arm_r_link5': ['shape_24']
+  Link 'arm_r_link6': ['shape_25']
+  Link 'arm_r_link7': ['shape_26']
+  Link 'camera_r_bottom_screw_frame': []
+  Link 'camera_r_link': ['shape_27']
+  Link 'gripper_r_rh_p12_rn_base': ['shape_28']
+  Link 'eepoint_r': []
+  Link 'gripper_r_rh_p12_rn_r1': ['shape_29']
+  Link 'gripper_r_rh_p12_rn_r2': ['shape_30']
+  Link 'gripper_r_rh_p12_rn_l1': ['shape_31']
+  Link 'gripper_r_rh_p12_rn_l2': ['shape_32']
+  Link 'left_wheel_steer_link': ['shape_33']
+  Link 'left_wheel_drive_link': ['shape_34']
+  Link 'right_wheel_steer_link': ['shape_35']
+  Link 'right_wheel_drive_link': ['shape_36']
+  Link 'rear_wheel_steer_link': ['shape_37']
+  Link 'rear_wheel_drive_link': ['shape_38']
+[2026-02-19 13:54:44,660][isaaclab_newton.assets.articulation.articulation_data][WARNING] - Failed to get root com velocity. If the articulation is fixed, this is expected.
+[2026-02-19 13:54:44,660][isaaclab_newton.assets.articulation.articulation_data][WARNING] - Setting root com velocity to zeros.
+[2026-02-19 13:54:44,683][isaaclab.utils.backend_utils][INFO] - Registered backend 'newton' for factory ImplicitActuator.
+Parsing joint parameter: 50.0 for joints ['arm_l_joint1', 'arm_l_joint2', 'arm_l_joint3', 'arm_l_joint4', 'arm_l_joint5', 'arm_l_joint6', 'arm_l_joint7']
+Parsing joint parameter: 80.0 for joints ['arm_l_joint1', 'arm_l_joint2', 'arm_l_joint3', 'arm_l_joint4', 'arm_l_joint5', 'arm_l_joint6', 'arm_l_joint7']
+Parsing joint parameter: 4.0 for joints ['arm_l_joint1', 'arm_l_joint2', 'arm_l_joint3', 'arm_l_joint4', 'arm_l_joint5', 'arm_l_joint6', 'arm_l_joint7']
+Parsing joint parameter: 0.001 for joints ['arm_l_joint1', 'arm_l_joint2', 'arm_l_joint3', 'arm_l_joint4', 'arm_l_joint5', 'arm_l_joint6', 'arm_l_joint7']
+[2026-02-19 13:54:44,683][isaaclab_newton.assets.articulation.articulation][INFO] - Actuator collection: arm_left with model 'ImplicitActuator' (type: implicit) and joint names: ['arm_l_joint1', 'arm_l_joint2', 'arm_l_joint3', 'arm_l_joint4', 'arm_l_joint5', 'arm_l_joint6', 'arm_l_joint7'] [[False False False  True  True  True  True  True  True  True False False
+ False False False False False False False False False False False False
+ False False False False False False False]].
+[2026-02-19 13:54:44,684][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab_newton/isaaclab_newton/assets/articulation/articulation.py:2159: UserWarning: Not all actuators are configured! Total number of actuated joints not equal to number of joints available: 7 != 31.
+  warnings.warn(
+
+[2026-02-19 13:54:44,702][isaaclab_newton.assets.articulation.articulation][INFO] - Simulation parameters for joints in /World/envs/env_.*/Robot:
++---------------------------------------------------------------------------------------------------------------------------+
+|                             Simulation Joint Information (Prim path: /World/envs/env_.*/Robot)                            |
++-------+-------------------+-----------+---------+----------+----------+-----------------+-----------------+---------------+
+| Index | Name              | Stiffness | Damping | Armature | Friction | Position Limits | Velocity Limits | Effort Limits |
++-------+-------------------+-----------+---------+----------+----------+-----------------+-----------------+---------------+
+|   0   | lift_joint        |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   1   | head_joint1       |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   2   | head_joint2       |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   3   | arm_l_joint1      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   4   | arm_l_joint2      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   5   | arm_l_joint3      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   6   | arm_l_joint4      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   7   | arm_l_joint5      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   8   | arm_l_joint6      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   9   | arm_l_joint7      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   10  | gripper_l_joint1  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   11  | gripper_l_joint2  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   12  | gripper_l_joint3  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   13  | gripper_l_joint4  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   14  | arm_r_joint1      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   15  | arm_r_joint2      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   16  | arm_r_joint3      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   17  | arm_r_joint4      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   18  | arm_r_joint5      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   19  | arm_r_joint6      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   20  | arm_r_joint7      |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   21  | gripper_r_joint1  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   22  | gripper_r_joint2  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   23  | gripper_r_joint3  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   24  | gripper_r_joint4  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   25  | left_wheel_steer  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   26  | left_wheel_drive  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   27  | right_wheel_steer |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   28  | right_wheel_drive |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   29  | rear_wheel_steer  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
+|   30  | rear_wheel_drive  |   0.000   |  0.000  |  0.000   |  0.000   |  [0.000, 0.000] |      0.000      |     0.000     |
++-------+-------------------+-----------+---------+----------+----------+-----------------+-----------------+---------------+
+[[-0.   -0.   -9.81]]
+[2026-02-19 13:54:46,536][py.warnings][WARNING] - /home/roro/anaconda3/envs/env_isaaclab/lib/python3.11/site-packages/newton/_src/solvers/mujoco/solver_mujoco.py:434: UserWarning: [WARNING] Value for njmax is changed from 20 to 48 following an MjWarp requirement.
+  self._convert_to_mjc(
+
+[2026-02-19 13:54:48,588][isaaclab.sim.simulation_context][INFO] - [SimulationContext] No visualizer configs found in simulation config. Creating default configs for requested visualizers: ['newton']
+[2026-02-19 13:54:49,486][isaaclab.sim.simulation_context][INFO] - Initialized visualizer: NewtonVisualizer (type: newton)
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++--------------------------------------+
+|         Active Command Terms         |
++-------+---------+--------------------+
+| Index | Name    |        Type        |
++-------+---------+--------------------+
+|   0   | ee_pose | UniformPoseCommand |
++-------+---------+--------------------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+---------------------------+
+|  Index  | Name                      |
++---------+---------------------------+
+|    0    | reset_robot_joints        |
++---------+---------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[2026-02-19 13:54:49,487][isaaclab.envs.mdp.actions.joint_actions][INFO] - Resolved joint names for the action term JointPositionAction: ['arm_l_joint1', 'arm_l_joint2', 'arm_l_joint3', 'arm_l_joint4', 'arm_l_joint5', 'arm_l_joint6', 'arm_l_joint7'] [[3, 4, 5, 6, 7, 8, 9]]
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|   Active Action Terms (shape: 7)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | arm_action  |          7 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++-------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (76,)) |
++-------------+---------------------------+-------------+
+|    Index    | Name                      |    Shape    |
++-------------+---------------------------+-------------+
+|      0      | joint_pos                 |    (31,)    |
+|      1      | joint_vel                 |    (31,)    |
+|      2      | pose_command              |     (7,)    |
+|      3      | actions                   |     (7,)    |
++-------------+---------------------------+-------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 1 active terms.
++-----------------------------+
+|   Active Termination Terms  |
++-------+----------+----------+
+| Index | Name     | Time Out |
++-------+----------+----------+
+|   0   | time_out |   True   |
++-------+----------+----------+
+
+[2026-02-19 13:54:49,488][isaaclab.managers.manager_base][INFO] - [RewardTermCfg:end_effector_position_tracking] Found entity 'robot'.
+	Joint names: None [slice(None, None, None)]
+	Body names: ['eepoint_l'] [[15]]
+[2026-02-19 13:54:49,488][isaaclab.managers.manager_base][INFO] - [RewardTermCfg:end_effector_position_tracking_fine_grained] Found entity 'robot'.
+	Joint names: None [slice(None, None, None)]
+	Body names: ['eepoint_l'] [[15]]
+[2026-02-19 13:54:49,489][isaaclab.managers.manager_base][INFO] - [RewardTermCfg:end_effector_orientation_tracking] Found entity 'robot'.
+	Joint names: None [slice(None, None, None)]
+	Body names: ['eepoint_l'] [[15]]
+[2026-02-19 13:54:49,489][isaaclab.managers.manager_base][INFO] - [RewardTermCfg:joint_vel] Found entity 'robot'.
+	Joint names: None [slice(None, None, None)]
+	Body names: None [slice(None, None, None)]
+[INFO] Reward Manager:  <RewardManager> contains 5 active terms.
++---------------------------------------------------------------+
+|                      Active Reward Terms                      |
++-------+---------------------------------------------+---------+
+| Index | Name                                        |  Weight |
++-------+---------------------------------------------+---------+
+|   0   | end_effector_position_tracking              |    -0.2 |
+|   1   | end_effector_position_tracking_fine_grained |     0.1 |
+|   2   | end_effector_orientation_tracking           |    -0.1 |
+|   3   | action_rate                                 | -0.0001 |
+|   4   | joint_vel                                   | -0.0001 |
++-------+---------------------------------------------+---------+
+
+[2026-02-19 13:54:49,489][isaaclab.managers.manager_base][INFO] - Initializing term 'action_rate' with class 'modify_reward_weight'.
+[2026-02-19 13:54:49,489][isaaclab.managers.manager_base][INFO] - Initializing term 'joint_vel' with class 'modify_reward_weight'.
+[INFO] Curriculum Manager:  <CurriculumManager> contains 2 active terms.
++--------------------------+
+| Active Curriculum Terms  |
++---------+----------------+
+|  Index  | Name           |
++---------+----------------+
+|    0    | action_rate    |
+|    1    | joint_vel      |
++---------+----------------+
+
+[INFO]: Completed setting up the environment...
+[2026-02-19 13:54:49,508][py.warnings][WARNING] - /home/roro/anaconda3/envs/env_isaaclab/lib/python3.11/site-packages/rsl_rl/utils/utils.py:244: UserWarning: The observation configuration dictionary 'obs_groups' must contain the 'policy' key. As an observation group with the name 'policy' was found, this is assumed to be the observation set. Consider adding the 'policy' key to the 'obs_groups' dictionary for clarity. This behavior will be removed in a future version.
+  warnings.warn(
+
+[2026-02-19 13:54:49,509][py.warnings][WARNING] - /home/roro/anaconda3/envs/env_isaaclab/lib/python3.11/site-packages/rsl_rl/utils/utils.py:290: UserWarning: The observation configuration dictionary 'obs_groups' must contain the 'critic' key. As the configuration for 'critic' is missing, the observations from the 'policy' set are used. Consider adding the 'critic' key to the 'obs_groups' dictionary for clarity. This behavior will be removed in a future version.
+  warnings.warn(
+
+nefc overflow - please increase njmax to 804
+nefc overflow - please increase njmax to 810
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy']
+	 critic :  ['policy']
+--------------------------------------------------------------------------------
+Actor MLP: MLP(
+  (0): Linear(in_features=76, out_features=64, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=64, out_features=64, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=64, out_features=7, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=76, out_features=64, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=64, out_features=64, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=64, out_features=1, bias=True)
+)
+[2026-02-19 13:54:49,743][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:61: UserWarning: Call to deprecated function 'root_pos_w'. It was deprecated in version 3.0.0. It will be removed in version 4.0.0. Use root_link_pos_w instead.
+  warnings.warn(
+
+[2026-02-19 13:54:49,743][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:99: UserWarning: Call to 'root_link_pos_w' which is a high overhead operation. Use root_link_pose_w, Launches a kernel to split the transform array to a position array. Consider using the transform array directly instead. instead.
+  warnings.warn(
+
+[2026-02-19 13:54:49,747][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:61: UserWarning: Call to deprecated function 'root_quat_w'. It was deprecated in version 3.0.0. It will be removed in version 4.0.0. Use root_link_quat_w instead.
+  warnings.warn(
+
+[2026-02-19 13:54:49,747][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:99: UserWarning: Call to 'root_link_quat_w' which is a high overhead operation. Use root_link_pose_w, Launches a kernel to split the transform array to a quaternion array. Consider using the transform array directly instead. instead.
+  warnings.warn(
+
+[2026-02-19 13:54:49,750][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:61: UserWarning: Call to deprecated function 'body_pos_w'. It was deprecated in version 3.0.0. It will be removed in version 4.0.0. Use body_link_pos_w instead.
+  warnings.warn(
+
+[2026-02-19 13:54:49,750][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:99: UserWarning: Call to 'body_link_pos_w' which is a high overhead operation. Use body_link_pose_w, Launches a kernel to split the transform array to a position array. In a graph-based pipeline, consider using the transform array directly instead. instead.
+  warnings.warn(
+
+[2026-02-19 13:54:49,781][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:61: UserWarning: Call to deprecated function 'body_quat_w'. It was deprecated in version 3.0.0. It will be removed in version 4.0.0. Use body_link_quat_w instead.
+  warnings.warn(
+
+[2026-02-19 13:54:49,781][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:99: UserWarning: Call to 'body_link_quat_w' which is a high overhead operation. Use body_link_pose_w, Launches a kernel to split the transform array to a quaternion array. In a graph-based pipeline, consider using the transform array directly instead. instead.
+  warnings.warn(
+
+nefc overflow - please increase njmax to 818
+nefc overflow - please increase njmax to 826
+nefc overflow - please increase njmax to 822
+nefc overflow - please increase njmax to 811
+nefc overflow - please increase njmax to 795
+nefc overflow - please increase njmax to 783
+nefc overflow - please increase njmax to 811
+nefc overflow - please increase njmax to 808
+nefc overflow - please increase njmax to 796
+nefc overflow - please increase njmax to 808
+nefc overflow - please increase njmax to 764
+nefc overflow - please increase njmax to 808
+nefc overflow - please increase njmax to 628
+nefc overflow - please increase njmax to 564
+nefc overflow - please increase njmax to 564
+nefc overflow - please increase njmax to 576
+nefc overflow - please increase njmax to 537
+nefc overflow - please increase njmax to 525
+nefc overflow - please increase njmax to 553
+nefc overflow - please increase njmax to 573
+nefc overflow - please increase njmax to 570
+nefc overflow - please increase njmax to 543
+nefc overflow - please increase njmax to 579
+nefc overflow - please increase njmax to 552
+nefc overflow - please increase njmax to 538
+nefc overflow - please increase njmax to 530
+nefc overflow - please increase njmax to 526
+nefc overflow - please increase njmax to 582
+nefc overflow - please increase njmax to 550
+nefc overflow - please increase njmax to 566
+nefc overflow - please increase njmax to 551
+nefc overflow - please increase njmax to 555
+nefc overflow - please increase njmax to 548
+nefc overflow - please increase njmax to 551
+nefc overflow - please increase njmax to 583
+nefc overflow - please increase njmax to 539
+nefc overflow - please increase njmax to 555
+nefc overflow - please increase njmax to 563
+nefc overflow - please increase njmax to 571
+nefc overflow - please increase njmax to 567
+nefc overflow - please increase njmax to 559
+nefc overflow - please increase njmax to 555
+nefc overflow - please increase njmax to 575
+nefc overflow - please increase njmax to 564
+nefc overflow - please increase njmax to 556
+nefc overflow - please increase njmax to 592
+nefc overflow - please increase njmax to 560
+nefc overflow - please increase njmax to 553
+################################################################################
+                      [1m Learning iteration 0/1000 [0m                       
+
+                       Computation: 11 steps/s (collection: 1.941s, learning 0.224s)
+             Mean action noise std: 1.00
+                    value_function: 0.2904
+                         surrogate: -0.0715
+                           entropy: 9.9269
+Episode_Reward/end_effector_position_tracking: 0.0000
+Episode_Reward/end_effector_position_tracking_fine_grained: 0.0000
+Episode_Reward/end_effector_orientation_tracking: 0.0000
+        Episode_Reward/action_rate: 0.0000
+          Episode_Reward/joint_vel: 0.0000
+            Curriculum/action_rate: -0.0001
+              Curriculum/joint_vel: -0.0001
+    Metrics/ee_pose/position_error: 0.0000
+ Metrics/ee_pose/orientation_error: 0.0000
+      Episode_Termination/time_out: 0.0000
+--------------------------------------------------------------------------------
+                   Total timesteps: 24
+                    Iteration time: 2.17s
+                      Time elapsed: 00:00:02
+                               ETA: 00:36:05
+
+Could not find git repository in /home/roro/anaconda3/envs/env_isaaclab/lib/python3.11/site-packages/rsl_rl/__init__.py. Skipping.
+Storing git diff for 'IsaacLab' in: /home/roro/git/IsaacLab/logs/rsl_rl/franka_reach/2026-02-19_13-54-41/git/IsaacLab.diff
+[2026-02-19 13:54:51,794][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:61: UserWarning: Call to deprecated function 'root_pos_w'. It was deprecated in version 3.0.0. It will be removed in version 4.0.0. Use root_link_pos_w instead.
+  warnings.warn(
+
+[2026-02-19 13:54:51,794][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:99: UserWarning: Call to 'root_link_pos_w' which is a high overhead operation. Use root_link_pose_w, Launches a kernel to split the transform array to a position array. Consider using the transform array directly instead. instead.
+  warnings.warn(
+
+[2026-02-19 13:54:51,794][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:61: UserWarning: Call to deprecated function 'root_quat_w'. It was deprecated in version 3.0.0. It will be removed in version 4.0.0. Use root_link_quat_w instead.
+  warnings.warn(
+
+[2026-02-19 13:54:51,794][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:99: UserWarning: Call to 'root_link_quat_w' which is a high overhead operation. Use root_link_pose_w, Launches a kernel to split the transform array to a quaternion array. Consider using the transform array directly instead. instead.
+  warnings.warn(
+
+[2026-02-19 13:54:51,795][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:61: UserWarning: Call to deprecated function 'body_pos_w'. It was deprecated in version 3.0.0. It will be removed in version 4.0.0. Use body_link_pos_w instead.
+  warnings.warn(
+
+[2026-02-19 13:54:51,795][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:99: UserWarning: Call to 'body_link_pos_w' which is a high overhead operation. Use body_link_pose_w, Launches a kernel to split the transform array to a position array. In a graph-based pipeline, consider using the transform array directly instead. instead.
+  warnings.warn(
+
+[2026-02-19 13:54:51,795][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:61: UserWarning: Call to deprecated function 'body_quat_w'. It was deprecated in version 3.0.0. It will be removed in version 4.0.0. Use body_link_quat_w instead.
+  warnings.warn(
+
+[2026-02-19 13:54:51,795][py.warnings][WARNING] - /home/roro/git/IsaacLab/source/isaaclab/isaaclab/utils/helpers.py:99: UserWarning: Call to 'body_link_quat_w' which is a high overhead operation. Use body_link_pose_w, Launches a kernel to split the transform array to a quaternion array. In a graph-based pipeline, consider using the transform array directly instead. instead.
+  warnings.warn(
+
+nefc overflow - please increase njmax to 513
+nefc overflow - please increase njmax to 517
+nefc overflow - please increase njmax to 541
+nefc overflow - please increase njmax to 557
+nefc overflow - please increase njmax to 549
+nefc overflow - please increase njmax to 545
+nefc overflow - please increase njmax to 932
+Number of Newton contacts (1005) exceeded MJWarp limit (512). Increase nconmax.
+nefc overflow - please increase njmax to 1876
+nefc overflow - please increase njmax to 548
+Number of Newton contacts (1012) exceeded MJWarp limit (512). Increase nconmax.
+nefc overflow - please increase njmax to 1889
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+nefc overflow - please increase njmax to 276
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+solver didn't converge! 100
+[2026-02-19 13:54:54,024][isaaclab.sim.simulation_context][INFO] - All visualizers closed

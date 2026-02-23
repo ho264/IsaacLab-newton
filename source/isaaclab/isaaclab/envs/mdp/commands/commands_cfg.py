@@ -146,6 +146,8 @@ class UniformPoseCommandCfg(CommandTermCfg):
 
     If True, the quaternion is made unique by ensuring the real part is positive.
     """
+    compute_orientation_error: bool = True
+    """Whether to compute orientation error metrics. Defaults to True."""
 
     @configclass
     class Ranges:

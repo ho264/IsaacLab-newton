@@ -18,6 +18,7 @@ from isaaclab import cloner
 from isaaclab.assets import Articulation, ArticulationCfg, AssetBaseCfg
 from isaaclab.sensors import ContactSensorCfg, SensorBase, SensorBaseCfg
 from isaaclab.sim import SimulationContext
+from isaaclab.sim._impl.newton_manager import NewtonManager
 from isaaclab.sim.prims import XFormPrim
 from isaaclab.sim.utils.stage import get_current_stage, get_current_stage_id
 from isaaclab.terrains import TerrainImporter, TerrainImporterCfg
@@ -137,6 +138,8 @@ class InteractiveScene:
         self.env_fmt = self.env_regex_ns.replace(".*", "{}")
         # allocate env indices
         self._ALL_INDICES = torch.arange(self.cfg.num_envs, dtype=torch.long, device=self.device)
+        # ensure Newton manager knows the active number of environments
+        NewtonManager._num_envs = self.cfg.num_envs
         self._default_env_origins, _ = cloner.grid_transforms(self.num_envs, self.cfg.env_spacing, device=self.device)
         # copy empty prim of env_0 to env_1, env_2, ..., env_{num_envs-1} with correct location.
         cloner.usd_replicate(
@@ -239,6 +242,13 @@ class InteractiveScene:
                     self._physics_scene_path = prim.GetPrimPath().pathString
                     logger.info(f"Physics scene prim path: {self._physics_scene_path}")
                     break
+            if self._physics_scene_path is None:
+                sim = SimulationContext.instance()
+                if sim is not None:
+                    prim = self.stage.GetPrimAtPath(sim.cfg.physics_prim_path)
+                    if prim.IsValid():
+                        self._physics_scene_path = prim.GetPrimPath().pathString
+                        logger.info(f"Physics scene prim path (USD fallback): {self._physics_scene_path}")
             if self._physics_scene_path is None:
                 raise RuntimeError("No physics scene found! Please make sure one exists.")
         return self._physics_scene_path

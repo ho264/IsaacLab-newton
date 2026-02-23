@@ -347,7 +347,7 @@ class SimulationContext:
         self.physics_prim_path = self.cfg.physics_prim_path
         self.device = self.cfg.device
 
-        # initialize physics scene
+        # initialize physics scene (USD Physics)
         physics_scene_prim = self.stage.GetPrimAtPath(self.cfg.physics_prim_path)
         if not physics_scene_prim.IsValid():
             self._physics_scene = UsdPhysics.Scene.Define(self.stage, self.cfg.physics_prim_path)
@@ -355,13 +355,10 @@ class SimulationContext:
         else:
             self._physics_scene = UsdPhysics.Scene(physics_scene_prim)
 
-        # Set physics dt (time steps per second) using string attribute name
-        self._set_physx_scene_attr(
-            physics_scene_prim, "physxScene:timeStepsPerSecond", int(1.0 / self.cfg.dt), Sdf.ValueTypeNames.Int
-        )
+        # Always set stage timecodes (used by renderers/visualizers)
         self.stage.SetTimeCodesPerSecond(1 / self.cfg.dt)
 
-        # Set gravity on the physics scene
+        # Set gravity on the physics scene (USD)
         up_axis = UsdGeom.GetStageUpAxis(self.stage)
         gravity_magnitude = abs(self.cfg.gravity[2])  # Get magnitude from z-component
         if up_axis == "Z":
@@ -377,8 +374,13 @@ class SimulationContext:
         # Store physics scene prim reference
         self.physics_scene = physics_scene_prim
 
-        # process device
-        self._set_physics_sim_device()
+        if self.cfg.enable_physx:
+            # Set physics dt (time steps per second) using string attribute name
+            self._set_physx_scene_attr(
+                physics_scene_prim, "physxScene:timeStepsPerSecond", int(1.0 / self.cfg.dt), Sdf.ValueTypeNames.Int
+            )
+            # process device
+            self._set_physics_sim_device()
 
         self._is_playing = False
         self.physics_sim_view = None
@@ -388,21 +390,22 @@ class SimulationContext:
         NewtonManager._gravity_vector = self.cfg.gravity
         NewtonManager.set_solver_settings(newton_params)
 
-        # create the default physics material
-        # this material is used when no material is specified for a primitive
-        material_path = f"{self.cfg.physics_prim_path}/defaultMaterial"
-        self.cfg.physics_material.func(material_path, self.cfg.physics_material)
-        # bind the physics material to the scene
-        bind_physics_material(self.cfg.physics_prim_path, material_path)
-        try:
-            import omni.physx
-            from omni.physics.stageupdate import get_physics_stage_update_node_interface
+        if self.cfg.enable_physx:
+            # create the default physics material
+            # this material is used when no material is specified for a primitive
+            material_path = f"{self.cfg.physics_prim_path}/defaultMaterial"
+            self.cfg.physics_material.func(material_path, self.cfg.physics_material)
+            # bind the physics material to the scene
+            bind_physics_material(self.cfg.physics_prim_path, material_path)
+            try:
+                import omni.physx
+                from omni.physics.stageupdate import get_physics_stage_update_node_interface
 
-            physx_sim_interface = omni.physx.get_physx_simulation_interface()
-            physx_sim_interface.detach_stage()
-            get_physics_stage_update_node_interface().detach_node()
-        except Exception:
-            pass
+                physx_sim_interface = omni.physx.get_physx_simulation_interface()
+                physx_sim_interface.detach_stage()
+                get_physics_stage_update_node_interface().detach_node()
+            except Exception:
+                pass
         # Disable USD cloning if we are not rendering or using RTX sensors
         NewtonManager._clone_physics_only = (
             self.render_mode == self.RenderMode.NO_GUI_OR_RENDERING or self.render_mode == self.RenderMode.NO_RENDERING
