@@ -6,15 +6,23 @@
 """Package containing task implementations for various robotic environments."""
 
 import os
-import toml
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    tomllib = None
+    import toml
 
 # Conveniences to other module directories via relative paths
 ISAACLAB_TASKS_EXPERIMENTAL_EXT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../"))
 """Path to the extension source directory."""
 
-ISAACLAB_TASKS_EXPERIMENTAL_METADATA = toml.load(
-    os.path.join(ISAACLAB_TASKS_EXPERIMENTAL_EXT_DIR, "config", "extension.toml")
-)
+_extension_toml_path = os.path.join(ISAACLAB_TASKS_EXPERIMENTAL_EXT_DIR, "config", "extension.toml")
+if tomllib is not None:
+    with open(_extension_toml_path, "rb") as f:
+        ISAACLAB_TASKS_EXPERIMENTAL_METADATA = tomllib.load(f)
+else:
+    ISAACLAB_TASKS_EXPERIMENTAL_METADATA = toml.load(_extension_toml_path)
 """Extension metadata dictionary parsed from the extension.toml file."""
 
 # Configure the module-level variables
@@ -24,7 +32,7 @@ __version__ = ISAACLAB_TASKS_EXPERIMENTAL_METADATA["package"]["version"]
 # Register Gym environments.
 ##
 
-from .utils import import_packages
+from .utils.importer import import_packages
 
 # The blacklist is used to prevent importing configs from sub-packages
 _BLACKLIST_PKGS = ["utils", ".mdp"]

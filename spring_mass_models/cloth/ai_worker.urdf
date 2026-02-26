@@ -74,7 +74,7 @@
     <child link="arm_base_link"/>
     <origin rpy="0 0 0" xyz="-0.0199 0 1.4316"/>
     <axis xyz="0 0 1"/>
-    <limit effort="1000" lower="-0.001" upper="0.0" velocity="0.05"/>
+    <limit effort="1000" lower="0.0" upper="0.2" velocity="0.05"/>
     <dynamics damping="100.0"/>
   </joint>
   <link name="arm_base_link">

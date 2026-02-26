@@ -23,7 +23,7 @@ parser.add_argument(
     "--disable_fabric", action="store_true", default=False, help="Disable fabric and use USD I/O operations."
 )
 parser.add_argument("--num_envs", type=int, default=None, help="Number of environments to simulate.")
-parser.add_argument("--task", type=str, default=None, help="Name of the task.")
+parser.add_argument("--task", type=str, required=True, help="Name of the task.")
 parser.add_argument(
     "--agent", type=str, default="rsl_rl_cfg_entry_point", help="Name of the RL agent configuration entry point."
 )
@@ -58,7 +58,6 @@ import gymnasium as gym
 import os
 import time
 import torch
-
 from rsl_rl.runners import DistillationRunner, OnPolicyRunner
 
 from isaaclab.utils import close_simulation, is_simulation_running
@@ -68,7 +67,11 @@ from isaaclab.utils.timer import Timer
 Timer.enable = False
 Timer.enable_display_output = False
 
-import isaaclab_tasks_experimental  # noqa: F401
+try:
+    import isaaclab_tasks_experimental  # noqa: F401
+except ModuleNotFoundError:
+    # Experimental tasks package is optional.
+    pass
 
 from isaaclab.envs import DirectRLEnvCfg, ManagerBasedRLEnvCfg
 from isaaclab.utils.assets import retrieve_file_path
@@ -190,6 +193,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg, agent_cfg: RslRlBaseRun
             # Exit the play loop after recording one video
             if timestep == args_cli.video_length:
                 break
+        else:
+            timestep += 1
 
         # time delay for real-time evaluation
         sleep_time = dt - (time.time() - start_time)

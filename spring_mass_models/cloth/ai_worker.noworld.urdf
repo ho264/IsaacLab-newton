@@ -60,8 +60,8 @@
     <child link="arm_base_link" />
     <origin rpy="0 0 0" xyz="-0.0199 0 1.4316" />
     <axis xyz="0 0 1" />
-    <limit effort="1000" lower="-0.5" upper="0.0" velocity="4.8" />
-    <dynamics damping="0.1" />
+    <limit effort="1000" lower="-0.001" upper="0.0" velocity="0.05" />
+    <dynamics damping="100.0" />
   </joint>
   <link name="arm_base_link">
     <visual>
@@ -372,7 +372,7 @@
       
       <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0.0038 -0.009 0" />
       <geometry>
-        <mesh filename="file:///home/youngho/git/ai-worker/ffw_description/meshes/common/follower/zedm.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://ffw_description/meshes/common/follower/zedm.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="aluminum" />
     </visual>
@@ -615,7 +615,7 @@
       
       <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0.0038 -0.009 0" />
       <geometry>
-        <mesh filename="file:///home/youngho/git/ai-worker/ffw_description/meshes/common/follower/zedm.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="package://ffw_description/meshes/common/follower/zedm.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="aluminum" />
     </visual>
